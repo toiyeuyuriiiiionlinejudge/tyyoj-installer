@@ -12,8 +12,6 @@ DOMAIN_EXPLICIT=0
 HTTP_PORT="7729"
 PORT_EXPLICIT=0
 BRIDGE_PORT="9999"
-IMAGE_TAG="v1.1.4"
-TAG_EXPLICIT=0
 NO_EDIT=0
 NON_INTERACTIVE=0
 NO_AUTOSTART=0
@@ -31,7 +29,6 @@ Options:
   --domain <domain>         Public domain for canonical URLs & SEO (e.g. oj.example.com)
   --port <port>             Host HTTP port (default: 7729)
   --bridge-port <port>      Host judge bridge TCP port (default: 9999)
-  --tag <tag>               GHCR container image tag (default: v1.1.4)
   --no-edit                 Do not open nano to edit .env.production
   --non-interactive         Run without interactive prompts (implies --no-edit)
   --no-autostart            Skip configuring systemd --user auto-start unit
@@ -67,11 +64,6 @@ while [[ $# -gt 0 ]]; do
       BRIDGE_PORT="$2"; shift 2 ;;
     --bridge-port=*)
       BRIDGE_PORT="${1#--bridge-port=}"; shift ;;
-    --tag)
-      [[ $# -ge 2 ]] || { echo "ERROR: --tag requires an argument" >&2; exit 2; }
-      IMAGE_TAG="$2"; TAG_EXPLICIT=1; shift 2 ;;
-    --tag=*)
-      IMAGE_TAG="${1#--tag=}"; TAG_EXPLICIT=1; shift ;;
     --no-edit)
       NO_EDIT=1; shift ;;
     --non-interactive)
@@ -264,7 +256,6 @@ overrides = {
     "INITIAL_OWNER_USERNAME": "owner",
     "INITIAL_OWNER_EMAIL": "owner@example.com",
     "INITIAL_OWNER_PASSWORD": owner_pw,
-    "TYYOJ_IMAGE_TAG": os.environ.get("TYYOJ_IMAGE_TAG", "v1.1.4"),
     "TYYOJ_PODMAN_SOCK": f"/run/user/{os.getuid()}/podman/podman.sock",
     "TYYOJ_BACKUP_HOST_DIR": f"{pathlib.Path.home()}/backups/tyyoj",
 }
@@ -396,9 +387,6 @@ if [[ "$HAS_TTY" -eq 1 ]]; then
   if [[ "$PORT_EXPLICIT" -eq 0 ]]; then
     prompt_tty "Host HTTP port" "$HTTP_PORT" HTTP_PORT
   fi
-  if [[ "$TAG_EXPLICIT" -eq 0 && "$MODE" == "prebuilt" ]]; then
-    prompt_tty "Prebuilt Rust release tag" "$IMAGE_TAG" IMAGE_TAG
-  fi
 fi
 
 INSTALL_DIR="$(python3 -c 'import os,sys; print(os.path.abspath(os.path.expanduser(sys.argv[1])))' "$INSTALL_DIR" 2>/dev/null || echo "$INSTALL_DIR")"
@@ -410,7 +398,6 @@ check_rootless_podman_env
 export TYYOJ_HTTP_PORT="$HTTP_PORT"
 export TYYOJ_BRIDGE_PORT="$BRIDGE_PORT"
 export TYYOJ_PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
-export TYYOJ_IMAGE_TAG="$IMAGE_TAG"
 
 if [[ "$MODE" == "prebuilt" ]]; then
   echo "[2/6] Fetching lightweight Product repository via HTTPS into ${INSTALL_DIR}..."
