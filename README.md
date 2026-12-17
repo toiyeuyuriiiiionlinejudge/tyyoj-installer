@@ -30,7 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/toiyeuyuriiiiionlinejudge/tyyoj-ins
 | `--domain <host>` | `127.0.0.1:<port>` | Public domain (`TYYOJ_PUBLIC_DOMAIN`, e.g. `oj.example.com`) |
 | `--port <port>` | `7729` | Host HTTP port (`TYYOJ_HTTP_PORT`) |
 | `--bridge-port <port>` | `9999` | Host judge bridge port (`TYYOJ_BRIDGE_PORT`) |
-| `--tag <tag>` | `v1.1.1` | GHCR release image tag (`TYYOJ_IMAGE_TAG`) |
+| `--tag <tag>` | `v1.1.2` | GHCR release image tag (`TYYOJ_IMAGE_TAG`) |
 | `--no-edit` | off | Skip opening `nano` after generating `.env.production` |
 | `--non-interactive` | off | Accept defaults/CLI flags without TTY prompts |
 | `--no-autostart` | off | Skip configuring `systemd --user` unit |
