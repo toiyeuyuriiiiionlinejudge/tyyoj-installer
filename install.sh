@@ -357,7 +357,7 @@ TimeoutStartSec=300
 WantedBy=default.target
 EOF
 
-  if command -v systemctl >/dev/null 2>&1 && systemctl --user status >/dev/null 2>&1; then
+  if command -v systemctl >/dev/null 2>&1 && systemctl --user list-units >/dev/null 2>&1; then
     systemctl --user daemon-reload
     systemctl --user enable tyyoj-stack.service >/dev/null 2>&1 || true
     echo "[ok] Installed systemd user service: ${unit_file}"
@@ -374,6 +374,7 @@ EOF
   fi
 }
 
+main() {
 echo "================================================================"
 echo "  Toi Yêu Yuri Online Judge (TYYOJ) — All-in-One HTTPS Installer"
 echo "================================================================"
@@ -426,7 +427,7 @@ if [[ "$MODE" == "prebuilt" ]]; then
   fi
 
   echo "[3/6] Fetching frontend/Node/docs sources & preparing .env.production..."
-  (cd "$INSTALL_DIR" && bash ./scripts/install_prebuilt.sh --non-interactive --no-deploy)
+  (cd "$INSTALL_DIR" && bash ./scripts/install_prebuilt.sh --non-interactive --no-deploy </dev/null)
   ENV_FILE="${INSTALL_DIR}/.env.production"
 else
   echo "[2/6] Fetching full source repositories via HTTPS into ${INSTALL_DIR}..."
@@ -470,9 +471,9 @@ fi
 
 echo "[4/6] Deploying TYYOJ (${MODE} mode)..."
 if [[ "$MODE" == "prebuilt" ]]; then
-  (cd "$INSTALL_DIR" && bash ./scripts/deploy_prebuilt.sh)
+  (cd "$INSTALL_DIR" && bash ./scripts/deploy_prebuilt.sh </dev/null)
 else
-  (cd "$INSTALL_DIR/tyyoj-infra" && bash ./scripts/deploy_prod_port7729.sh)
+  (cd "$INSTALL_DIR/tyyoj-infra" && bash ./scripts/deploy_prod_port7729.sh </dev/null)
 fi
 
 echo "Verifying HTTP health at http://127.0.0.1:${HTTP_PORT}/api/v2/health..."
@@ -528,3 +529,6 @@ echo "  Env Config File : ${ENV_FILE} (chmod 600)"
 echo "  Owner Username  : ${TYYOJ_OWNER_USERNAME:-owner} (password saved inside .env.production)"
 echo "  Daily Backups   : $(printf '%02d:%02d' "${TYYOJ_BACKUP_SCHEDULE_HOUR:-3}" "${TYYOJ_BACKUP_SCHEDULE_MINUTE:-0}") ${TZ:-Asia/Ho_Chi_Minh} -> ${TYYOJ_BACKUP_HOST_DIR:-$HOME/backups/tyyoj}"
 echo "----------------------------------------------------------------"
+}
+
+main "$@"
