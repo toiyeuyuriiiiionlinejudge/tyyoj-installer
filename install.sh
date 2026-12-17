@@ -12,7 +12,7 @@ DOMAIN_EXPLICIT=0
 HTTP_PORT="7729"
 PORT_EXPLICIT=0
 BRIDGE_PORT="9999"
-IMAGE_TAG="v1.1.3"
+IMAGE_TAG="v1.1.4"
 TAG_EXPLICIT=0
 NO_EDIT=0
 NON_INTERACTIVE=0
@@ -31,7 +31,7 @@ Options:
   --domain <domain>         Public domain for canonical URLs & SEO (e.g. oj.example.com)
   --port <port>             Host HTTP port (default: 7729)
   --bridge-port <port>      Host judge bridge TCP port (default: 9999)
-  --tag <tag>               GHCR container image tag (default: v1.1.3)
+  --tag <tag>               GHCR container image tag (default: v1.1.4)
   --no-edit                 Do not open nano to edit .env.production
   --non-interactive         Run without interactive prompts (implies --no-edit)
   --no-autostart            Skip configuring systemd --user auto-start unit
@@ -264,7 +264,7 @@ overrides = {
     "INITIAL_OWNER_USERNAME": "owner",
     "INITIAL_OWNER_EMAIL": "owner@example.com",
     "INITIAL_OWNER_PASSWORD": owner_pw,
-    "TYYOJ_IMAGE_TAG": os.environ.get("TYYOJ_IMAGE_TAG", "v1.1.3"),
+    "TYYOJ_IMAGE_TAG": os.environ.get("TYYOJ_IMAGE_TAG", "v1.1.4"),
     "TYYOJ_PODMAN_SOCK": f"/run/user/{os.getuid()}/podman/podman.sock",
     "TYYOJ_BACKUP_HOST_DIR": f"{pathlib.Path.home()}/backups/tyyoj",
 }
