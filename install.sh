@@ -78,7 +78,7 @@ while [[ $# -gt 0 ]]; do
       NON_INTERACTIVE=1; NO_EDIT=1; shift ;;
     --no-autostart)
       NO_AUTOSTART=1; shift ;;
-    --skip-deps)
+    --skip-deps|--no-deps)
       SKIP_DEPS=1; shift ;;
     -h|--help)
       usage; exit 0 ;;
